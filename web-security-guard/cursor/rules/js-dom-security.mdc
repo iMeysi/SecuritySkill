@@ -1,0 +1,14 @@
+---
+description: Mandatory client-side JavaScript & HTML security rules (DOM XSS, URL allowlisting, CSP/SRI)
+globs:
+  - "**/*.js"
+  - "**/*.mjs"
+  - "**/*.html"
+alwaysApply: false
+---
+# Vanilla JS & Browser Security Rules
+
+- Never assign untrusted/API data to `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, or `new Function`. Use `textContent` and `document.createElement()`.
+- Validate dynamic URLs (`video.src`, `a.href`, `fetch(uploadUrl)`) via `new URL(...)` allowing only `https:` and expected hostnames.
+- Avoid inline scripts/handlers (`onclick=`). Require SRI (`integrity` + `crossorigin`) on external CDN assets.
+- Never store admin tokens or API keys in `localStorage`, `sessionStorage`, or client bundles.

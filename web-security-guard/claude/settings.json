@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(reels-private/config.php)",
+      "Edit(reels-private/config.php)",
+      "Write(reels-private/config.php)",
+      "Read(.env*)",
+      "Edit(.env*)",
+      "Write(.env*)",
+      "Read(reels-private/*.sqlite*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-secrets.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/post-edit-security.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

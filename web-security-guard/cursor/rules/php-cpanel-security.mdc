@@ -1,0 +1,16 @@
+---
+description: Mandatory security rules for Vanilla PHP, PDO SQLite, cURL, and Apache/cPanel (.htaccess)
+globs:
+  - "**/*.php"
+  - "**/.htaccess"
+  - "**/.user.ini"
+alwaysApply: false
+---
+# Vanilla PHP & cPanel Security Rules
+
+- Validate all untrusted inputs (`$_GET`, `$_POST`, `$_COOKIE`, `$_SERVER`, `php://input` with strict byte limit) using positive allowlists.
+- Never use `eval()`, `extract()`, `unserialize()`, dynamic `include`/`require`, or shell execution functions.
+- Always use `PDO::prepare` (`ATTR_EMULATE_PREPARES => false`), strict `===`, `hash_equals()` for tokens/CSRF, and SQLite `BEGIN IMMEDIATE` transactions for rate limits.
+- Reject empty or placeholder secrets (`SET_*`, `GENERATE_*`) fail-closed and rate-limit admin endpoints.
+- Harden PHP sessions (`use_strict_mode=1`, `httponly`, `secure`, `samesite=Strict`) and cURL (`CURLOPT_TIMEOUT`, `CURLOPT_CONNECTTIMEOUT`, `CURLOPT_SSL_VERIFYPEER => true`, `CURLOPT_SSL_VERIFYHOST => 2`, `CURLOPT_PROTOCOLS => CURLPROTO_HTTPS`, `CURLOPT_FOLLOWLOCATION => false`).
+- Keep `reels-private/` outside `public_html/`. In `.htaccess`, enforce `Options -Indexes`, dotfile/backup blocking, `Header always set`, and `X-XSS-Protection "0"` (never `1; mode=block`). Avoid bare `php_flag` under PHP-FPM.

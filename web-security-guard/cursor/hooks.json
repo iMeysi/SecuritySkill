@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "afterFileEdit": [
+      {
+        "command": "python3 .claude/hooks/post-edit-security.py",
+        "failClosed": true
+      }
+    ]
+  }
+}
